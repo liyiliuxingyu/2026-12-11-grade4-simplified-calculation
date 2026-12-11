@@ -1,0 +1,34 @@
+% =============================================================
+%  四年级数学 · 简便计算（题目版 / 答案版）公共样式
+%  编译：xelatex 题目版.tex / xelatex 答案版.tex（各跑两遍）
+% =============================================================
+\usepackage{amsmath}
+\usepackage[top=1.6cm,bottom=1.5cm,left=1.7cm,right=1.7cm]{geometry}
+
+\setlength{\arraycolsep}{0pt}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\linespread{1.06}\selectfont
+
+% 题号：1．
+\newcommand{\pno}[1]{\zihao{-4}#1．\hspace{0.05em}}
+\newlength{\pnowidth}
+\AtBeginDocument{\settowidth{\pnowidth}{\zihao{-4}8．\hspace{0.05em}}}
+
+% ---------- 题目版：单元格 ----------
+% #1 高度  #2 宽度  #3 内容（顶对齐）
+\newcommand{\cell}[3]{\parbox[t][#1][t]{#2}{\raggedright #3\par}}
+
+% ---------- 答案版 ----------
+% 题目头：#1 题号  #2 题目
+\newcommand{\ahead}[2]{\par\noindent{\pno{#1}\zihao{-4}$#2$}\par\vspace{0.08cm}}
+
+% 方法名（小字）
+\newcommand{\alab}[1]{\par{\zihao{-5}\hspace*{\pnowidth}#1}\par\vspace{0.01cm}}
+
+% 脱式行：每行以 = 开头（#1 为 array 行，含 & 与 \\）
+\newcommand{\astep}[1]{\par{\zihao{5}\hspace*{\pnowidth}$\begin{array}[t]{@{}r@{\;}l@{}}#1\end{array}$}\par}
+
+% 方法之间 / 题与题之间
+\newcommand{\mgap}{\par\vspace{0.10cm}}
+\newcommand{\pgap}{\par\vspace{0.34cm}}
